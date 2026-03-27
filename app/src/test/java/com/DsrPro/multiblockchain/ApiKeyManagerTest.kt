@@ -1,26 +1,17 @@
 package com.DsrPro.multiblockchain.data.api
 
-import android.content.Context
 import android.content.SharedPreferences
-import androidx.security.crypto.EncryptedSharedPreferences
-import androidx.security.crypto.MasterKey
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.`when`
 import org.mockito.MockitoAnnotations
-import org.robolectric.RobolectricTestRunner
 
 /**
  * Tests unitaires pour ApiKeyManager
  */
-@RunWith(RobolectricTestRunner::class)
 class ApiKeyManagerTest {
-    
-    @Mock
-    private lateinit var mockContext: Context
     
     @Mock
     private lateinit var mockSharedPreferences: SharedPreferences
@@ -35,9 +26,6 @@ class ApiKeyManagerTest {
         MockitoAnnotations.openMocks(this)
         
         // Configuration des mocks pour SharedPreferences
-        `when`(mockContext.getSharedPreferences("api_key_prefs", Context.MODE_PRIVATE))
-            .thenReturn(mockSharedPreferences)
-        
         `when`(mockSharedPreferences.edit()).thenReturn(mockEditor)
         `when`(mockEditor.putString(org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.anyString()))
             .thenReturn(mockEditor)

@@ -50,7 +50,7 @@ class ApiKeyManager(
     /**
      * Ensemble des clés temporairement limitées (rate-limited)
      */
-    private val rateLimitedKeys: MutableMap<String, Long>
+    private var rateLimitedKeys: MutableMap<String, Long>
         get() {
             val json = sharedPreferences.getString(PREF_RATE_LIMITED, null) ?: return mutableMapOf()
             return try {
